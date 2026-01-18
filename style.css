@@ -1,0 +1,185 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+nav {
+    background: #f8d7c4;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #5a3e36;
+}
+
+.hero {
+    background: url('bread-bg.jpg') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 60px 0;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.gallery img {
+    height: 150px;
+    margin: 10px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: #ffe8dd;
+    padding: 20px;
+    border-radius: 10px;
+    width: 120px;
+    font-weight: bold;
+}
+
+.team-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.team-member {
+    background: #fbd7d7;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.review {
+    background: #f7f1e3;
+    margin: 10px auto;
+    padding: 15px;
+    width: 60%;
+    border-radius: 8px;
+}
+
+footer {
+    background: #5a3e36;
+    color: white;
+    padding: 10px;
+}
+
+section.best-seller {
+   position: relative;
+
+   /* background-color mengatur warna latar belakang elemen */
+   background-color: #EEE6DC;
+
+   /* text-align mengatur rata tulisan, bisa bernilai: left, right, center, justify */
+   text-align: center;
+}
+
+/* 
+terkait position, after, dan before memerlukan pemahaman mendalam
+terkait layout pada CSS untuk dapat memahami secara penuh 
+*/
+
+section.best-seller::before,
+section.best-seller::after {
+   position: absolute;
+   content: "";
+   width: 100%;
+   height: 76px;
+
+   /* background-image untuk menambahkan gambar sebagai background */
+   background-image: url(../images/background/garis-atas.png);
+
+   /*background-size agar gambar latar menyesuaikan tinggi / lebar elemen */
+   background-size: cover;
+
+   top: -60px;
+   left: 0;
+}
+
+section.best-seller::after {
+   height: 60px;
+   background-image: url(../images/background/garis-bawah.png);
+   top: unset;
+   bottom: -60px;
+}
+
+section.best-seller h2 {
+   margin-bottom: 20px;
+   width: 100%;
+}
+
+/* 
+Penulisan section.best-seller > p berarti mengatur elemen p yang langsung
+di bungkus oleh elemen <section class="best-seller">
+aturan ini tidak berlaku untuk elemen <p> yang ada di dalam <div class="produk">
+*/
+
+section.best-seller>p {
+   font-size: 18px;
+   margin-bottom: 40px;
+   width: 100%;
+}
+div.gallery img {
+   /* transition membuat animasi transisi dari perubahan style, 0.3s berarti 0.3 detik */
+   transition: all 0.3s ease;
+
+   /* border-radius  Membuat sudut membulat */
+   border-radius: 15px;
+
+   /* box-shadow membuat efek bayangan */
+   box-shadow: 0 3px 10px -2px #000;
+}
+
+/*
+
+kode div.produk img:hover akan dijalankan saat mouse ada di atas elemen <img> yang ada
+di dalam <div class="produk"> 
+karena ada efek transition pada div.produk img 
+maka akan menghasilkan efek animasi yang smooth
+
+*/
+div.gallery img:hover {
+
+   /* membuat transformasi, bisa berupa scale(1.05), rotate(180deg), translateY(-50px), dsb */
+   transform: scale(0.9);
+   border-radius: 50%;
+}
+
+div.gallery p {
+   margin-top: 15px;
+   font-weight: bold;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.gallery .product {
+    text-align: center;
+}
+
+.gallery img {
+    height: 150px;
+    margin: 10px;
+    object-fit: cover;
+}
+
+.gallery .product h3 {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #5a3e36;
+}
